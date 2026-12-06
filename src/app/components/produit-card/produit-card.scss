@@ -1,0 +1,63 @@
+.card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 4px 15px #00000008;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px #00000015;
+}
+
+.image {
+  font-size: 65px;
+  background: #f1f5f9;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+h3 {
+  color: #1e293b;
+}
+
+h2 {
+  color: #4f46e5;
+}
+
+p {
+  color: #64748b;
+}
+
+.disponible {
+  color: #16a34a;
+}
+
+.indisponible {
+  color: #dc2626;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #3730a3;
+}
+
+button:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}

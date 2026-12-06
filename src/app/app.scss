@@ -1,6 +1,35 @@
+:host {
+  display: block;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #1e293b;
+}
 
-.container {
-  max-width: 850px;
-  margin: 36px auto;
-  padding: 0 18px;
+.application {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+.contenu {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+main {
+  flex: 1;
+  padding: 30px;
+}
+
+@media (max-width: 800px) {
+
+  .application {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 15px;
+  }
+
 }

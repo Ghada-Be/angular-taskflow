@@ -2,7 +2,7 @@
 import { Component, input, output } from '@angular/core';
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { Task } from '../../models/task.model';
-
+import { TitleColorPipe } from '../../pipes/title-color.pipe';
 @Component({
   selector: 'app-task-card',
   standalone: true,

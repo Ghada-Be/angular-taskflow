@@ -1,0 +1,88 @@
+<section class="catalogue">
+
+  <header class="catalogue-header">
+
+    <div class="header-top">
+      <span>TECHSTORE</span>
+
+      <div class="compteur">
+        🛒 {{ panier.nombreArticles() }} article(s)
+      </div>
+    </div>
+
+    <h1>Découvrez notre catalogue</h1>
+
+    <p>
+      Les meilleurs produits technologiques
+      pour votre quotidien.
+    </p>
+
+    <p>{{ produits().length }} produits au catalogue</p>
+
+  </header>
+
+  <div class="grille">
+
+    @for (produit of produits(); track produit.id) {
+
+      <app-produit-card
+        [produit]="produit"
+        (ajouter)="ajouterAuPanier($event)">
+      </app-produit-card>
+
+    } @empty {
+
+      <p>Aucun produit disponible.</p>
+
+    }
+
+  </div>
+
+  <section class="panier">
+
+    <h2>🛒 Mon panier</h2>
+
+    <p>
+      Nombre d'articles : {{ panier.nombreArticles() }}
+    </p>
+
+    @for (article of panier.articles(); track $index) {
+
+      <div class="article-panier">
+
+        <span>{{ article.image }} {{ article.nom }}</span>
+
+        <strong>{{ article.prix }} DH</strong>
+
+        <button (click)="panier.supprimer($index)">
+          Supprimer
+        </button>
+
+      </div>
+
+    } @empty {
+
+      <div class="panier-vide">
+        <span>🛒</span>
+        <p>Votre panier est vide.</p>
+        <small>Ajoutez vos produits préférés.</small>
+      </div>
+
+    }
+
+    <div class="total">
+
+      <h3>Total : {{ panier.total() }} DH</h3>
+
+      <button
+        class="vider"
+        (click)="panier.vider()"
+        [disabled]="panier.nombreArticles() === 0">
+        Vider le panier
+      </button>
+
+    </div>
+
+  </section>
+
+</section>

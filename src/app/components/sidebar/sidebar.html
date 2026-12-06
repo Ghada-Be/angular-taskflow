@@ -1,0 +1,35 @@
+<aside class="sidebar">
+
+  <div class="logo">
+    <span class="logo-icon">⚡</span>
+
+    <div>
+      <h2>TaskFlow</h2>
+      <small>Angular Project</small>
+    </div>
+  </div>
+
+  <p class="menu-label">ESPACE DE TRAVAIL</p>
+
+  <button
+    [class.active]="pageActive() === 'tasks'"
+    (click)="naviguer('tasks')">
+    📋 Gestion des tâches
+  </button>
+
+  <button
+    [class.active]="pageActive() === 'catalogue'"
+    (click)="naviguer('catalogue')">
+    🛍️ Catalogue TechStore
+  </button>
+
+  <div class="profil">
+    <div class="avatar">GB</div>
+
+    <div>
+      <strong>Ghada Benbarech</strong>
+      <small>Génie Informatique</small>
+    </div>
+  </div>
+
+</aside>
