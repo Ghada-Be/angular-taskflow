@@ -1,0 +1,42 @@
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+label {
+  color: #343b54;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  padding: 13px 15px;
+
+  background: #fafbfe;
+  border: 1px solid #e0e5ef;
+  border-radius: 10px;
+
+  color: #1e2842;
+  font: inherit;
+  font-size: 13px;
+
+  transition: 0.2s;
+}
+
+input::placeholder {
+  color: #a4adbd;
+}
+
+input:focus {
+  outline: none;
+  border-color: #5a54df;
+  box-shadow: 0 0 0 3px rgba(90, 84, 223, 0.10);
+}

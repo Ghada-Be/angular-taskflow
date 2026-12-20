@@ -1,0 +1,16 @@
+
+<label for="techstore-email">
+  Adresse e-mail
+</label>
+
+<input
+  #emailInput
+  id="techstore-email"
+  name="email"
+  type="email"
+  autocomplete="email"
+  placeholder="nom@exemple.com"
+  required
+  [value]="value()"
+  (input)="value.set(emailInput.value)"
+/>

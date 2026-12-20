@@ -1,0 +1,277 @@
+
+<section class="checkout-card">
+
+  <header class="checkout-header">
+
+    <div>
+      <span class="eyebrow">
+        TECHSTORE / COMMANDE
+      </span>
+
+      <h2>Informations de livraison</h2>
+
+      <p>
+        Renseignez vos coordonnées pour préparer
+        votre commande.
+      </p>
+    </div>
+
+    <span class="country-label">Maroc</span>
+
+  </header>
+
+  <form (submit)="valider($event)" novalidate>
+
+    <!-- INFORMATIONS PERSONNELLES -->
+    <div class="section-title">
+      <h3>Informations personnelles</h3>
+      <span>Champs obligatoires</span>
+    </div>
+
+    <div class="fields-grid">
+
+      <!-- PRENOM AVEC SIGNAL -->
+      <div class="field">
+
+        <label for="prenom">Prénom</label>
+
+        <input
+          #prenomInput
+          id="prenom"
+          name="prenom"
+          type="text"
+          autocomplete="given-name"
+          placeholder="Votre prénom"
+          required
+          [value]="prenom()"
+          (input)="prenom.set(prenomInput.value); modifier()"
+        />
+
+        @if (
+          (soumissionTentee() || prenom().length > 0)
+          && !prenomValide()
+        ) {
+          <small class="error">
+            Saisissez au moins 2 caractères.
+          </small>
+        }
+
+      </div>
+
+      <!-- NOM AVEC SIGNAL -->
+      <div class="field">
+
+        <label for="nom">Nom</label>
+
+        <input
+          #nomInput
+          id="nom"
+          name="nom"
+          type="text"
+          autocomplete="family-name"
+          placeholder="Votre nom"
+          required
+          [value]="nom()"
+          (input)="nom.set(nomInput.value); modifier()"
+        />
+
+        @if (
+          (soumissionTentee() || nom().length > 0)
+          && !nomValide()
+        ) {
+          <small class="error">
+            Saisissez au moins 2 caractères.
+          </small>
+        }
+
+      </div>
+
+      <!-- EMAIL AVEC MODEL -->
+      <div class="field">
+
+        <app-email-field
+          [(value)]="email"
+          (valueChange)="modifier()"
+        />
+
+        @if (
+          (soumissionTentee() || email().length > 0)
+          && !emailValide()
+        ) {
+          <small class="error">
+            Saisissez une adresse e-mail valide.
+          </small>
+        }
+
+      </div>
+
+      <!-- TELEPHONE AVEC SIGNAL -->
+      <div class="field">
+
+        <label for="telephone">Téléphone</label>
+
+        <input
+          #telephoneInput
+          id="telephone"
+          name="telephone"
+          type="tel"
+          autocomplete="tel"
+          placeholder="06 00 00 00 00"
+          required
+          [value]="telephone()"
+          (input)="telephone.set(telephoneInput.value); modifier()"
+        />
+
+        @if (
+          (soumissionTentee() || telephone().length > 0)
+          && !telephoneValide()
+        ) {
+          <small class="error">
+            Saisissez un numéro de téléphone valide.
+          </small>
+        }
+
+      </div>
+
+    </div>
+
+    <!-- ADRESSE DE LIVRAISON -->
+    <div class="section-title livraison-title">
+      <h3>Adresse de livraison</h3>
+    </div>
+
+    <div class="fields-grid">
+
+      <div class="field full-width">
+
+        <label for="adresse">Adresse complète</label>
+
+        <input
+          #adresseInput
+          id="adresse"
+          name="adresse"
+          type="text"
+          autocomplete="street-address"
+          placeholder="Rue, numéro, quartier, résidence..."
+          required
+          [value]="adresse()"
+          (input)="adresse.set(adresseInput.value); modifier()"
+        />
+
+        @if (
+          (soumissionTentee() || adresse().length > 0)
+          && !adresseValide()
+        ) {
+          <small class="error">
+            Précisez davantage votre adresse.
+          </small>
+        }
+
+      </div>
+
+      <div class="field">
+
+        <label for="ville">Ville</label>
+
+        <input
+          #villeInput
+          id="ville"
+          name="ville"
+          type="text"
+          autocomplete="address-level2"
+          placeholder="Votre ville"
+          required
+          [value]="ville()"
+          (input)="ville.set(villeInput.value); modifier()"
+        />
+
+        @if (
+          (soumissionTentee() || ville().length > 0)
+          && !villeValide()
+        ) {
+          <small class="error">
+            Saisissez une ville valide.
+          </small>
+        }
+
+      </div>
+
+      <div class="field">
+
+        <label for="codePostal">Code postal</label>
+
+        <input
+          #codePostalInput
+          id="codePostal"
+          name="codePostal"
+          type="text"
+          inputmode="numeric"
+          autocomplete="postal-code"
+          maxlength="5"
+          placeholder="00000"
+          required
+          [value]="codePostal()"
+          (input)="codePostal.set(codePostalInput.value); modifier()"
+        />
+
+        @if (
+          (soumissionTentee() || codePostal().length > 0)
+          && !codePostalValide()
+        ) {
+          <small class="error">
+            Le code postal doit contenir 5 chiffres.
+          </small>
+        }
+
+      </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="form-footer">
+
+      <p>
+        Démonstration locale :
+        aucune information n'est envoyée à un serveur.
+      </p>
+
+      <div class="actions">
+
+        <button
+          class="reset-button"
+          type="button"
+          (click)="effacer()">
+          Effacer
+        </button>
+
+        <button
+          class="submit-button"
+          type="submit">
+          Valider mes coordonnées
+        </button>
+
+      </div>
+
+    </div>
+
+    @if (soumissionTentee() && !formulaireValide()) {
+      <p class="error-summary" role="alert">
+        Veuillez corriger les champs indiqués.
+      </p>
+    }
+
+    @if (confirmation()) {
+
+      <div class="success-message" role="status">
+        <strong>Informations vérifiées.</strong>
+        <p>
+          Tous les champs sont correctement remplis.
+          Aucune commande réelle n'a été créée.
+        </p>
+      </div>
+
+    }
+
+  </form>
+
+</section>

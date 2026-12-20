@@ -4,6 +4,7 @@ import { TaskList } from './components/task-list/task-list';
 import { Catalogue } from './components/catalogue/catalogue';
 import { Sidebar } from './components/sidebar/sidebar';
 import { Footer } from './components/footer/footer';
+import { ContactForm } from './components/contact-form/contact-form';
 
 @Component({
   selector: 'app-root',
@@ -12,7 +13,8 @@ import { Footer } from './components/footer/footer';
     TaskList,
     Catalogue,
     Sidebar,
-    Footer
+    Footer,
+    ContactForm
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss'

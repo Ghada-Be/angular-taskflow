@@ -1,0 +1,283 @@
+
+:host {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.checkout-card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 34px;
+
+  background: #ffffff;
+  border: 1px solid #e4e8f1;
+  border-radius: 16px;
+
+  box-shadow: 0 8px 30px rgba(23, 32, 68, 0.04);
+  font-family: inherit;
+}
+
+// EN-TETE
+.checkout-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+
+  padding-bottom: 25px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.eyebrow {
+  color: #5654d9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.checkout-header h2 {
+  margin: 11px 0 8px;
+
+  color: #1b2440;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.checkout-header p {
+  margin: 0;
+  color: #858ca0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.country-label {
+  flex-shrink: 0;
+  padding: 9px 16px;
+
+  border-radius: 30px;
+  background: #f0efff;
+
+  color: #5150c9;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+// CONTENU
+form {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  margin: 29px 0 19px;
+}
+
+.section-title h3 {
+  margin: 0;
+  color: #212b45;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.section-title span {
+  color: #959caf;
+  font-size: 11px;
+}
+
+.livraison-title {
+  margin-top: 35px;
+  padding-top: 27px;
+  border-top: 1px solid #edf0f5;
+}
+
+// CHAMPS
+.fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  color: #343b54;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  padding: 13px 15px;
+
+  background: #fafbfe;
+  border: 1px solid #e0e5ef;
+  border-radius: 10px;
+
+  color: #1e2842;
+  font: inherit;
+  font-size: 13px;
+
+  transition: 0.2s;
+}
+
+.field input::placeholder {
+  color: #a4adbd;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #5a54df;
+  box-shadow: 0 0 0 3px rgba(90, 84, 223, 0.10);
+}
+
+.error {
+  color: #c03954;
+  font-size: 11px;
+}
+
+// PIED DE FORMULAIRE
+.form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid #edf0f5;
+}
+
+.form-footer p {
+  margin: 0;
+  max-width: 420px;
+
+  color: #9198a9;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.actions button {
+  padding: 14px 22px;
+
+  border: none;
+  border-radius: 10px;
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.submit-button {
+  background: #504ae0;
+  color: white;
+}
+
+.submit-button:hover {
+  background: #3731bb;
+  transform: translateY(-1px);
+}
+
+.reset-button {
+  background: #f1f2f7;
+  color: #596278;
+}
+
+.reset-button:hover {
+  background: #e7eaf2;
+}
+
+// MESSAGES
+.error-summary {
+  margin-top: 17px;
+  padding: 12px 15px;
+  border-radius: 9px;
+
+  background: #fff1f3;
+  color: #a8304b;
+  font-size: 12px;
+}
+
+.success-message {
+  margin-top: 20px;
+  padding: 17px 20px;
+
+  border: 1px solid #cde8d8;
+  border-radius: 11px;
+  background: #f1faf5;
+  color: #286c49;
+}
+
+.success-message strong {
+  font-size: 13px;
+}
+
+.success-message p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+// RESPONSIVE
+@media (max-width: 700px) {
+  .checkout-card {
+    padding: 22px;
+  }
+
+  .fields-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .checkout-header h2 {
+    font-size: 22px;
+  }
+
+  .form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 440px) {
+  .country-label {
+    display: none;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+}
