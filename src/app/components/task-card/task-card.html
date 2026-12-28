@@ -1,5 +1,4 @@
-
-<div class="task-card">
+<div class="task-card" [class.completed]="task().completed">
 
   <div class="task-info">
 
@@ -7,14 +6,9 @@
       {{ task().title | uppercase }}
     </strong>
 
-    @if (task().dueDate) {
-      <p>
-        Échéance :
-        {{ task().dueDate | date:'dd/MM/yyyy' }}
-      </p>
-    } @else {
-      <p>Sans échéance</p>
-    }
+    <p>
+      Échéance : {{ task().dueDate | date:'dd/MM/yyyy' }}
+    </p>
 
     <p>
       Statut :
@@ -27,18 +21,64 @@
 
     <button
       type="button"
-      (click)="markDone()"
-      [disabled]="task().completed">
+      class="btn-complete"
+      [disabled]="task().completed"
+      (click)="markDone()">
+
       {{ task().completed ? 'Terminée' : 'Terminer' }}
+
     </button>
 
     <button
       type="button"
-      class="delete-button"
+      class="btn-delete"
       (click)="remove()">
+
       Supprimer
+
+    </button>
+
+    <button
+      type="button"
+      class="btn-details"
+      (click)="openModal()">
+
+      Voir les détails
+
     </button>
 
   </div>
 
 </div>
+
+@if (showModal()) {
+
+  <app-modal (closed)="closeModal()">
+
+    <p>
+      <strong>Identifiant :</strong>
+      {{ task().id }}
+    </p>
+
+    <h3 modal-title>
+      {{ task().title }}
+    </h3>
+
+    <p>
+      <strong>Échéance :</strong>
+      {{ (task().dueDate | date:'dd/MM/yyyy') || 'Non définie' }}
+    </p>
+
+    <p>
+      <strong>Priorité :</strong>
+      {{ task().priority }}
+    </p>
+
+    <p>
+      <strong>Statut :</strong>
+      {{ task().completed ? 'Terminée' : 'À faire' }}
+    </p>
+
+  </app-modal>
+
+}

@@ -6,34 +6,43 @@ import { Produit } from '../models/produit.model';
 })
 export class PanierService {
 
-  articles = signal<Produit[]>([]);
+  // Signal privé contenant les produits du panier
+  private state = signal<Produit[]>([]);
 
+  // Accès en lecture seule
+  readonly articles = this.state.asReadonly();
+
+  // Nombre d'articles
   nombreArticles = computed(() =>
     this.articles().length
   );
 
+  // Calcul du total
   total = computed(() =>
     this.articles().reduce(
       (somme, produit) => somme + produit.prix, 0
     )
   );
 
+  // Ajouter un produit
   ajouter(produit: Produit): void {
     if (produit.disponible) {
-      this.articles.update(
-        articles => [...articles, produit]
+      this.state.update(
+        liste => [...liste, produit]
       );
     }
   }
 
+  // Supprimer un article
   supprimer(index: number): void {
-    this.articles.update(
-      articles => articles.filter((_, i) => i !== index)
+    this.state.update(
+      liste => liste.filter((_, i) => i !== index)
     );
   }
 
+  // Vider le panier
   vider(): void {
-    this.articles.set([]);
+    this.state.set([]);
   }
 
 }

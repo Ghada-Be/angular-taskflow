@@ -1,0 +1,54 @@
+<!-- Ng-content seul
+<div class="overlay" (click)="close()">
+
+  <div class="modal" (click)="$event.stopPropagation()">
+
+    <div class="modal-body">
+
+      <ng-content></ng-content>
+
+    </div>
+
+    <div class="modal-footer">
+
+      <button class="btn-close" (click)="close()">
+        Fermer
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+-->
+<div class="overlay" (click)="close()">
+
+  <div class="modal" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+
+      <ng-content select="[modal-title]"></ng-content>
+
+      <button class="close-btn" (click)="close()">
+        ×
+      </button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <ng-content></ng-content>
+
+    </div>
+
+    <div class="modal-footer">
+
+      <button class="btn-close" (click)="close()">
+        Fermer
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

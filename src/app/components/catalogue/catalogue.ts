@@ -5,14 +5,17 @@ import { PanierService } from '../../services/panier';
 
 @Component({
   selector: 'app-catalogue',
+  standalone: true,
   imports: [ProduitCard],
   templateUrl: './catalogue.html',
   styleUrl: './catalogue.scss'
 })
 export class Catalogue {
 
+  // Injection du service
   panier = inject(PanierService);
 
+  // Liste réactive des produits
   produits = signal<Produit[]>([
     {
       id: 1,
@@ -64,7 +67,8 @@ export class Catalogue {
     }
   ]);
 
-  ajouterAuPanier(produit: Produit): void {
+  // Ajouter un produit via le service
+  ajouter(produit: Produit): void {
     this.panier.ajouter(produit);
   }
 
