@@ -1,0 +1,69 @@
+<section class="api-card">
+
+  <p class="label">
+    TASKFLOW — HTTPCLIENT
+  </p>
+
+  <h2>Tâches récupérées depuis l'API</h2>
+
+  <button
+    (click)="loadTasks()"
+    [disabled]="loading()">
+    Actualiser
+  </button>
+
+  @if (loading()) {
+
+    <p>Chargement des données...</p>
+
+  } @else if (error()) {
+
+    <p class="error">
+      {{ error() }}
+    </p>
+
+  } @else {
+
+    <ul>
+
+      @for (task of tasks(); track task.id) {
+
+        <li>
+
+          <div>
+
+            <strong>
+              Tâche numéro {{ task.id }}
+            </strong>
+
+            <p>{{ task.title }}</p>
+
+          </div>
+
+          @if (task.completed) {
+
+            <span class="completed">
+              Terminée
+            </span>
+
+          } @else {
+
+            <span class="pending">
+              À faire
+            </span>
+
+          }
+
+        </li>
+
+      } @empty {
+
+        <p>Aucune tâche disponible.</p>
+
+      }
+
+    </ul>
+
+  }
+
+</section>

@@ -1,0 +1,78 @@
+.api-card {
+  margin-top: 22px;
+  padding: 26px 30px;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #e7dcf2;
+}
+
+.label {
+  color: #8529d3;
+  font-size: 12px;
+  letter-spacing: .07em;
+  font-weight: 700;
+}
+
+h2 {
+  margin: 10px 0 20px;
+}
+
+button {
+  background: #702fc2;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #57219b;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 18px;
+  margin-top: 12px;
+  background: #faf7ff;
+  border-radius: 12px;
+  border: 1px solid #eee4fa;
+}
+
+li p {
+  margin: 6px 0;
+  color: #64748b;
+}
+
+.completed {
+  background: #dcfce7;
+  color: #166534;
+  padding: 7px 14px;
+  border-radius: 20px;
+}
+
+.pending {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 7px 14px;
+  border-radius: 20px;
+}
+
+.error {
+  color: #dc2626;
+  font-weight: bold;
+}

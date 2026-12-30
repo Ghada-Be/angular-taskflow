@@ -1,10 +1,12 @@
 ﻿import { Component, signal } from '@angular/core';
+
 import { Header } from './components/header/header';
 import { TaskList } from './components/task-list/task-list';
 import { Catalogue } from './components/catalogue/catalogue';
 import { Sidebar } from './components/sidebar/sidebar';
 import { Footer } from './components/footer/footer';
 import { ContactForm } from './components/contact-form/contact-form';
+import { ApiTasks } from './components/api-tasks/api-tasks';
 
 @Component({
   selector: 'app-root',
@@ -14,7 +16,8 @@ import { ContactForm } from './components/contact-form/contact-form';
     Catalogue,
     Sidebar,
     Footer,
-    ContactForm
+    ContactForm,
+    ApiTasks
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss'
